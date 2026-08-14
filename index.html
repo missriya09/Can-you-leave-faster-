@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07070b">
+<meta name="description" content="YOU CAN'T LEAVE — tiny puzzles, stupid mini-games, one ridiculous escape.">
+<title>YOU CAN'T LEAVE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain"></div>
+<main>
+<header>
+  <span>EXIT CONTROL <b id="status">LOCKED</b></span>
+  <span>TIME <b id="timer">00:00</b></span>
+</header>
+
+<section class="card" id="card">
+  <div id="emoji" class="emoji">🚪</div>
+  <div id="eyebrow" class="eyebrow">WELCOME</div>
+  <h1 id="title">YOU CAN'T LEAVE.</h1>
+  <p id="message">A tiny escape room full of stupid puzzles. Good luck.</p>
+  <div id="game"></div>
+  <div id="actions"></div>
+  <div class="meter"><div id="bar"></div></div>
+  <small id="meterText">Escape progress: 0%</small>
+</section>
+
+<section class="leaderboard">
+  <div class="lb-head"><h2>🏆 ESCAPE LEADERBOARD</h2><span>THIS DEVICE</span></div>
+  <ol id="scores"></ol>
+  <p class="lb-note">Stores scores locally. A true global leaderboard needs a database/backend.</p>
+</section>
+
+<p class="footer">The exit is a privilege, not a right.</p>
+</main>
+<script src="script.js"></script>
+
+<script>
+/* 15-second troll-break controller: never blocks the game indefinitely. */
+(function () {
+  window.TROLL_DURATION = 15000;
+  window.startTrollBreak15 = function (showFn, hideFn) {
+    var done = false;
+    var timer = setTimeout(function () {
+      if (done) return;
+      done = true;
+      if (typeof hideFn === 'function') hideFn();
+    }, 15000);
+    if (typeof showFn === 'function') showFn(15, function () {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (typeof hideFn === 'function') hideFn();
+    });
+  };
+})();
+</script>
+
+</body>
+</html>
